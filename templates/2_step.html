@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='2_step.css')}}">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+<body>
+    <div class="main">
+        <div class="otp">
+            <form action="/check" method="post">
+                <input type="hidden" name="user" value='{{user}}'>
+                <input type="hidden" name="otp" value='{{otp}}'>
+                <h1>Verify</h1>{{val}}
+                <p>A 6-Digit OTP was sent to your E-mail</p>
+                <input type="text" maxlength="1" class="otp-input" id="n1" name="n1" data-next="#n2">
+                <input type="text" maxlength="1" class="otp-input" id="n2" name="n2" data-next="#n3">
+                <input type="text" maxlength="1" class="otp-input" id="n3" name="n3" data-next="#n4">
+                <input type="text" maxlength="1" class="otp-input" id="n4" name="n4" data-next="#n5">
+                <input type="text" maxlength="1" class="otp-input" id="n5" name="n5" data-next="#n6">
+                <input type="text" maxlength="1" class="otp-input" id="n6" name="n6">
+                <button type="submit">Verify</button>
+            </form>
+        </div>
+    </div>
+ 
+    <script>
+        $(document).ready(function () {
+            $(".otp-input").on("input", function () {
+                var maxLength = parseInt($(this).attr("maxlength"));
+                var currentLength = $(this).val().length;
+ 
+                if (currentLength === maxLength) {
+                    var nextInput = $($(this).data("next"));
+                    if (nextInput.length) {
+                        nextInput.focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select the Images To Authenticate</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Ensure the body takes up the full viewport height */
+    }
+
+    .parent-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .heading {   /*select the images*/
+      color: white;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .image-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image {
+      width: 150px;
+      height: auto;
+      cursor: pointer;
+      border: 3px solid transparent;
+    }
+
+    .selected {
+      border-color: orange;
+    }
+
+    #feedback {
+      margin-top: 20px;
+      font-size: large;
+      font-weight: bold;
+      color: white;
+      display: none;
+    }
+
+    .butt {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 20px; /* Add margin bottom */
+    }
+
+    .butt button {
+      padding: 20px;
+      font-weight: bolder;
+      background-color: black;
+      border-color: rgb(red, green, blue);
+      border-radius: 20px;
+      color: aqua;
+    }
+  </style>
+</head>
+<body>
+    
+<div class="parent-container">
+  <h1 class="heading">Select the Images To Authenticate</h1>
+  <div class="container">
+    <div class="image-container" id="imageContainer">
+      <img id="image1" class="image" src="{{url_for('static',filename='images/tom.jpeg')}}" data-keypoint="cap" onclick="toggleSelection('image1')">
+      <img id="image2" class="image" src="{{url_for('static',filename='images/tom.jpeg')}}" data-keypoint="tom" onclick="toggleSelection('image2')">
+    </div>
+    <div class="image-container" id="imageContainer">
+      <img id="image3" class="image" src="{{url_for('static',filename='images/tom.jpeg')}}" data-keypoint="jerry" onclick="toggleSelection('image3')">
+      <img id="image4" class="image" src="{{url_for('static',filename='images/tom.jpeg')}}" data-keypoint="jerry" onclick="toggleSelection('image4')"> 
+    </div>
+  </div>
+
+  <div class="butt">
+    <button onclick="authenticate()">Authenticate</button>
+  </div>
+
+  <div id="feedback"></div>
+</div>
+
+<script>
+  const correctSelections = new Set(['image1', 'image2', 'image3', 'image4']);
+
+  function toggleSelection(imageId) {
+    const imageElement = document.getElementById(imageId);
+    if (imageElement) {
+      imageElement.classList.toggle('selected');
+    }
+  }
+
+  function authenticate() {
+    const selectedImages = document.querySelectorAll('.selected');
+    const selectedIds = Array.from(selectedImages).map(image => image.id);
+    const feedbackElement = document.getElementById('feedback');
+    const successMessage = 'Authentication successful!';
+    const failureMessage = 'Authentication failed. Please try again.';
+    const authenticatingMessage = 'Wait, we are authenticating...';
+    const waitMessage = 'Please wait a second...';
+
+    // Show "Wait, we are authenticating..." message
+    feedbackElement.innerHTML = authenticatingMessage;
+    feedbackElement.style.display = 'block';
+
+    // Simulate authentication process
+    setTimeout(() => {
+      // Show "Please wait a second..." message
+      feedbackElement.innerHTML = waitMessage;
+
+      setTimeout(() => {
+        if (isEqualArrays(selectedIds, Array.from(correctSelections))) {
+          // Authentication successful
+          feedbackElement.innerHTML = successMessage;
+          feedbackElement.style.color = 'green'; // Change text color to green for success
+          // Redirect to home page after 2 seconds
+          setTimeout(() => {
+            window.location.href = "/home"; // Replace "/home" with your home page URL
+          }, 2000);
+        } else {
+          // Authentication failed
+          feedbackElement.innerHTML = failureMessage;
+          feedbackElement.style.color = 'red'; // Change text color to red for failure
+        }
+      }, 1000); // Wait for 1 second before showing success/failure message
+    }, 3000); // Simulate a 3-second delay in authentication
+  }
+
+  function isEqualArrays(arr1, arr2) {
+    return arr1.length === arr2.length && arr1.every((value, index) => value === arr2[index]);
+  }
+</script>
+
+</body>
+</html>
